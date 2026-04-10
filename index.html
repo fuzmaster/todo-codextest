@@ -9,9 +9,30 @@
   <body>
     <main class="app">
       <header class="app__header">
-        <h1>To-Do List</h1>
-        <p>Track your tasks from desktop or phone.</p>
+        <div class="app__brand">
+          <span class="app__logo" aria-hidden="true">✓</span>
+          <div>
+            <h1>Tasks</h1>
+            <p>Beautifully simple planning, inspired by Apple-style UI.</p>
+          </div>
+        </div>
+        <span id="task-progress" class="stat-pill">0% done</span>
       </header>
+
+      <section class="plan-banner" aria-live="polite">
+        <div>
+          <p class="plan-banner__label">Current plan</p>
+          <h2 id="plan-name">Free</h2>
+          <p id="plan-copy" class="plan-banner__copy">
+            Free includes unlimited tasks. Upgrade to Pro for smart reminders and premium features.
+          </p>
+        </div>
+        <button id="upgrade-button" type="button" class="plan-banner__button">
+          View Pro Plan
+        </button>
+      </section>
+
+      <p id="plan-message" class="plan-message" role="status"></p>
 
       <form id="todo-form" class="todo-form" autocomplete="off">
         <label for="todo-input" class="sr-only">Add a task</label>
@@ -23,23 +44,81 @@
           maxlength="120"
           required
         />
+
+        <div class="todo-form__pro-row">
+          <label for="todo-reminder" class="todo-form__reminder-label">Pro reminder</label>
+          <input id="todo-reminder" name="reminder" type="datetime-local" />
+        </div>
+
         <button type="submit">Add</button>
       </form>
+
+
+
+      <section class="tools" aria-label="Data tools">
+        <button id="export-json" type="button" class="tools__button">Export JSON (Pro)</button>
+        <button id="import-json" type="button" class="tools__button">Import JSON (Pro)</button>
+        <input id="import-file" type="file" accept="application/json" hidden />
+      </section>
 
       <section class="todo-panel" aria-live="polite">
         <div class="todo-panel__meta">
           <h2>Your Tasks</h2>
           <span id="task-count">0 tasks</span>
         </div>
+        <p id="empty-state" class="empty-state">No tasks yet — add your first item above.</p>
         <ul id="todo-list" class="todo-list"></ul>
       </section>
     </main>
+
+    <section id="paywall" class="paywall" hidden aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="paywall__card">
+        <button id="paywall-close" class="paywall__close" type="button" aria-label="Close">✕</button>
+        <p class="paywall__eyebrow">Upgrade to Pro</p>
+        <h2>Supercharge your workflow. Support indie software.</h2>
+        <p class="paywall__lead">Unlock smart reminders and premium themes for a single one-time payment. No subscriptions, no hidden fees.</p>
+
+        <div class="plan-compare">
+          <div class="plan-compare__col">
+            <h3>Free</h3>
+            <ul>
+              <li>Unlimited tasks</li>
+              <li>Local-only storage</li>
+              <li>Basic checklist</li>
+            </ul>
+          </div>
+          <div class="plan-compare__col plan-compare__col--pro">
+            <h3>Pro — $39 once</h3>
+            <ul>
+              <li>Unlimited tasks</li>
+              <li>Smart reminder scheduling</li>
+              <li>Priority feature updates</li>
+            </ul>
+          </div>
+        </div>
+
+
+        <p class="paywall__disclaimer">One-time purchase. Use your email + license key to unlock up to 3 personal devices.</p>
+
+        <div class="paywall__actions">
+          <a id="checkout-link" class="paywall__cta" href="#" target="_blank" rel="noreferrer">Unlock Pro Forever – $39</a>
+          <div class="license-form">
+            <input id="license-email" type="email" placeholder="Billing email" autocomplete="email" />
+            <input id="license-key" type="text" placeholder="License key" autocomplete="off" />
+            <button id="verify-license" class="paywall__secondary" type="button">Already paid? Verify license</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <template id="todo-item-template">
       <li class="todo-item">
         <label>
           <input type="checkbox" />
-          <span class="todo-item__text"></span>
+          <span>
+            <span class="todo-item__text"></span>
+            <span class="todo-item__meta"></span>
+          </span>
         </label>
         <button type="button" class="todo-item__delete" aria-label="Delete task">
           ✕
