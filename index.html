@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>To-Do List</h1>
+        <p>Track your tasks from desktop or phone.</p>
+      </header>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label for="todo-input" class="sr-only">Add a task</label>
+        <input
+          id="todo-input"
+          name="todo"
+          type="text"
+          placeholder="What do you need to do?"
+          maxlength="120"
+          required
+        />
+        <button type="submit">Add</button>
+      </form>
+
+      <section class="todo-panel" aria-live="polite">
+        <div class="todo-panel__meta">
+          <h2>Your Tasks</h2>
+          <span id="task-count">0 tasks</span>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label>
+          <input type="checkbox" />
+          <span class="todo-item__text"></span>
+        </label>
+        <button type="button" class="todo-item__delete" aria-label="Delete task">
+          ✕
+        </button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
